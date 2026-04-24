@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: movie-producer
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        retries: 3
+
+cinema:
+  kafka:
+    topic: ${MOVIE_EVENTS_TOPIC:movie-events}
+  schema-registry:
+    url: ${SCHEMA_REGISTRY_URL:http://localhost:8081}
+    subject: ${SCHEMA_SUBJECT:movie-events-value}
+  producer:
+    max-attempts: ${PRODUCER_MAX_ATTEMPTS:5}
+    initial-backoff-ms: ${PRODUCER_INITIAL_BACKOFF_MS:200}
+  generator:
+    enabled: ${GENERATOR_ENABLED:false}
+    interval-ms: ${GENERATOR_INTERVAL_MS:1000}
